@@ -111,7 +111,7 @@ export default function The_Mission({id, myMission, mainMission, setInputBox_Lis
             ref={setNodeRef}
             {...attributes}
             {...listeners}
-            className='cursor-cell transition-3s'
+            className='cursor-cell transition-3s itemDragAndDrop'
         >
             <span className=' fs-3 fw-medium'>{myMission.title}</span>
 

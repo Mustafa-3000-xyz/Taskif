@@ -3,6 +3,9 @@
 }
 body{
     transition: .3s;
+
+}
+.itemDragAndDrop{
     touch-action: none;
 }
 img {

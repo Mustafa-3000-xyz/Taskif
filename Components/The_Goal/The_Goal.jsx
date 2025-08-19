@@ -51,7 +51,7 @@ export default function The_Goal({ goal, id }) {
     {...attributes}
     style={myStyle}
   >
-    <div {...listeners} className="card d-flex flex-column align-items-center px-2">
+    <div {...listeners} className="card d-flex flex-column align-items-center px-2 itemDragAndDrop">
       <div className="icon">
         <i onPointerDown={(e) => e.stopPropagation()}  onClick={delete_Goal} className="fa-solid fa-trash text-danger cursor-pointer"></i>
       </div>

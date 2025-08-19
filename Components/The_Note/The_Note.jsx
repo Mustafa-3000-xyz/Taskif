@@ -56,7 +56,7 @@ export default function The_Note({ note, id, setInputBox_List }) {
         transition={{ duration: 0.3 }}
     >
 
-        <StyledWrapper style={myStyle} ref={setNodeRef} {...attributes} {...listeners}>
+        <StyledWrapper style={myStyle} ref={setNodeRef} {...attributes} {...listeners} className='itemDragAndDrop'>
             <div className="book position-relative">
                 <div className=' position-absolute d-flex align-items-center gap-3 top-0 end-0 m-2 me-3'>
                     {
