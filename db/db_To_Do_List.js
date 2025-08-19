@@ -1,10 +1,4 @@
-import { openDB } from 'idb';
-
-const dbPromise = await openDB('my-db', 3, {
-    upgrade(db) {
-        db.createObjectStore('todolist', { keyPath: 'id' });
-    },
-});
+import dbPromise from "./db.js";
 
 
 export async function addMission(missionObj) {

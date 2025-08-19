@@ -1,10 +1,5 @@
-import { openDB } from 'idb';
+import dbPromise from "./db.js";
 
-const dbPromise = await openDB('my-db', 3, {
-    upgrade(db) {
-        db.createObjectStore('notes', { keyPath: 'id' });
-    },
-});
 
 
 export async function addNote(obj) {
