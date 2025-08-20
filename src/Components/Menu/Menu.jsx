@@ -1,19 +1,7 @@
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import styled from "styled-components"
-import Explain from "../Explain/Explain";
-import { AnimatePresence } from "framer-motion";
 // ============================================ //
 export default function Menu({ isHiddenMenu }) {
-    let [isExplain, setIsExplain] = useState(false);
-
-
-    function handle_Explain() {
-        setIsExplain(true);
-    }
-
-
-
 
     return <>
         <StyleMenu style={{ transform: isHiddenMenu && "translateX(0)" }} className="h-vh d-flex flex-column justify-content-between flex-shrink-0 p-2 transition-5s">
@@ -62,29 +50,11 @@ export default function Menu({ isHiddenMenu }) {
                     </div>
                 </Link>
             </div>
-
-            <div className="d-flex bar-info">
-                <div className="d-flex align-items-center gap-2 social-box w-100">
-                    <a target="_blank" href="https://t.me/FoxJs705">
-                        <i className="fa-brands fa-telegram text-black fs-3"></i>
-                    </a>
-
-                    <a target="_blank" href="https://www.facebook.com/profile.php?id=61578008518762">
-                        <i className="fa-brands fa-facebook text-black fs-3"></i>
-                    </a>
-                </div>
-
-                <i onClick={handle_Explain} className="fa-solid fa-circle-question fs-3 cursor-pointer info-icon"></i>
-            </div>
         </StyleMenu>
 
         {
             isHiddenMenu&& <StyleCover/>
         }
-
-        <AnimatePresence>
-            {isExplain && <Explain setIsExplain={setIsExplain} />}
-        </AnimatePresence>
     </>
 }
 
@@ -132,10 +102,6 @@ let StyleMenu = styled.nav`
         .item:hover{
             background-color: black;
             color: white;
-        }
-        
-        .bar-info{
-            margin-bottom: 40px;
         }
     }
 `;

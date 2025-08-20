@@ -84,7 +84,7 @@ export default function Search() {
     }
 
 
-    return <div className=" d-flex justify-content-center bg-black p-3 mt-2 rounded-2">
+    return <div className="  d-flex justify-content-center bg-black p-3 mt-2 rounded-2">
         <div className="w-100">
             <div className="mb-2">
                 <input onKeyDown={turn_Inp_By_Enter} onChange={(e) => setTextInp(e.target.value)} className="fs-5 text-light bg-transparent border-0 w-100 remove-outline-focus-input" type="text" placeholder="Search" />
