@@ -133,6 +133,10 @@ let StyleMenu = styled.nav`
             background-color: black;
             color: white;
         }
+        
+        .bar-info{
+            margin-bottom: 40px;
+        }
     }
 `;
 
