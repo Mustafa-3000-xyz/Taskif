@@ -63,7 +63,7 @@ export default function Menu({ isHiddenMenu }) {
                 </Link>
             </div>
 
-            <div className="d-flex">
+            <div className="d-flex bar-info">
                 <div className="d-flex align-items-center gap-2 social-box w-100">
                     <a target="_blank" href="https://t.me/FoxJs705">
                         <i className="fa-brands fa-telegram text-black fs-3"></i>

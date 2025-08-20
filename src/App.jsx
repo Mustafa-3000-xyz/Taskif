@@ -1,31 +1,37 @@
-import { Route, Routes, useLocation, useParams } from "react-router-dom";
-import Bar_Info from "../Components/Bar_Info/Bar_Info";
-import Menu from "../Components/Menu/Menu";
-import Home_Page from "../Pages/Home_Page/Home_Page";
-import To_Do_List_Page from "../Pages/To_Do_List_Page/To_Do_List_Page";
-import { useEffect, useState } from "react";
-import { useRecoilSnapshot, useRecoilState } from "recoil";
-import To_Do_List_Atom from "../Atoms/To_Do_List_Atom";
-import Notes_List_Atom from "../Atoms/Notes_List_Atom";
-import { getAllMission } from "../db/db_To_Do_List";
-import Show_Mission_Page from "../Pages/Show_Mission_Page/Show_Mission_Page";
-import Store_Page from "../Pages/Store_Page/Store_Page";
-import Settings_Page from "../Pages/Settings_Page/Settings_Page";
-import Goals_Page from "../Pages/Goals_Page/Goals_Page";
-import Goals_List_Atom from "../Atoms/Goals_List_Atom";
-import { getAllGoals } from "../db/db_Goals_List";
-import { getAllNotes } from "../db/db_Notes_List";
-import Take_Name_Pages_Atom from "../Atoms/Take_Name_Pages_Atom";
-import Not_Found_Page from "../Pages/Not_Found_Page/Not_Found_Page";
-import User_Items_Atom from "../Atoms/User_Items_Atom";
-import Notes_Page from "../Pages/Notes_Page/Notes_Page";
-import Recently_Visited_Atom from "../Atoms/Recently_Visited_Atom";
+import { Route, Routes, useLocation } from "react-router-dom";
+import Bar_Info from "./Components/Bar_Info/Bar_Info";
+import Menu from "./Components/Menu/Menu";
+import { useEffect, useRef, useState } from "react";
+import { useRecoilState } from "recoil";
+import To_Do_List_Atom from "./Atoms/To_Do_List_Atom";
+import Notes_List_Atom from "./Atoms/Notes_List_Atom";
+import { getAllMission } from "./db/db_To_Do_List";
+import Goals_List_Atom from "./Atoms/Goals_List_Atom";
+import { getAllGoals } from "./db/db_Goals_List";
+import { getAllNotes } from "./db/db_Notes_List";
+import Take_Name_Pages_Atom from "./Atoms/Take_Name_Pages_Atom";
+import User_Items_Atom from "./Atoms/User_Items_Atom";
+import Recently_Visited_Atom from "./Atoms/Recently_Visited_Atom";
 import generate_Id from "./generate_Id";
-import Result_Search_Page from "../Pages/Result_Search_Page/Result_Search_Page";
+
+import Home_Page from "./Pages/Home_Page/Home_Page";
+import Show_Mission_Page from "./Pages/Show_Mission_Page/Show_Mission_Page";
+import Store_Page from "./Pages/Store_Page/Store_Page";
+import Settings_Page from "./Pages/Settings_Page/Settings_Page";
+import Goals_Page from "./Pages/Goals_Page/Goals_Page";
+import Result_Search_Page from "./Pages/Result_Search_Page/Result_Search_Page";
+import To_Do_List_Page from "./Pages/To_Do_List_Page/To_Do_List_Page";
+import Not_Found_Page from "./Pages/Not_Found_Page/Not_Found_Page";
+import Notes_Page from "./Pages/Notes_Page/Notes_Page"
+
+import $ from "jquery"
+import Loading_Page from "./Pages/Loading_Page/Loading_Page";
 // ============================================ //
 export default function App() {
   let location = useLocation();
   let [isHiddenMenu, setIsHiddenMenu] = useState(false);
+  let [isLoading, setIsLoading] = useState(true);
+  let loadingRef = useRef();
 
 
   let setToDoListAtom = useRecoilState(To_Do_List_Atom)[1];
@@ -127,25 +133,39 @@ export default function App() {
         setIsHiddenMenu(false);
       }
     });
+
+
+    $(document).ready(function () {
+      $(loadingRef.current).fadeOut(2000 , function(){
+        setIsLoading(false);
+      })
+    })
   }, []);
+
   // =========== //
 
   return <main className="d-flex">
-    <Menu isHiddenMenu={isHiddenMenu} />
+    {
+      isLoading == true ?
+        <Loading_Page loadingRef={loadingRef} />
+        : <>
+          <Menu isHiddenMenu={isHiddenMenu} />
 
-    <div className="w-100">
-      <Bar_Info setIsHiddenMenu={setIsHiddenMenu} />
-      <Routes>
-        <Route path="/" element={<Home_Page />} />
-        <Route path="/store_page" element={<Store_Page />} />
-        <Route path="/settings_page" element={<Settings_Page />} />
-        <Route path="/goals_page" element={<Goals_Page />} />
-        <Route path="/to_do_list_page" element={<To_Do_List_Page />} />
-        <Route path="/show_mission_page/:id" element={<Show_Mission_Page />} />
-        <Route path="/notes_page" element={<Notes_Page />} />
-        <Route path="/result_search_page" element={<Result_Search_Page />} />
-        <Route path="*" element={<Not_Found_Page />} />
-      </Routes>
-    </div>
+          <div className="w-100">
+            <Bar_Info setIsHiddenMenu={setIsHiddenMenu} />
+            <Routes>
+              <Route path="/" element={<Home_Page />} />
+              <Route path="/store_page" element={<Store_Page />} />
+              <Route path="/settings_page" element={<Settings_Page />} />
+              <Route path="/goals_page" element={<Goals_Page />} />
+              <Route path="/to_do_list_page" element={<To_Do_List_Page />} />
+              <Route path="/show_mission_page/:id" element={<Show_Mission_Page />} />
+              <Route path="/notes_page" element={<Notes_Page />} />
+              <Route path="/result_search_page" element={<Result_Search_Page />} />
+              <Route path="*" element={<Not_Found_Page />} />
+            </Routes>
+          </div>
+        </>
+    }
   </main>
 }

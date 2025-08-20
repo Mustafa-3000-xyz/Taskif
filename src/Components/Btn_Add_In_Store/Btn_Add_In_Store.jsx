@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import generate_Id from "../../src/generate_Id";
+import generate_Id from "../../generate_Id"
 import { useNavigate } from "react-router-dom";
 // ============================================ //
 export default function Btn_Add_In_Store({ type, arr, method, title, btnWidth, btnHeight }) {
