@@ -8,7 +8,7 @@ import { useRecoilState } from 'recoil';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from "@dnd-kit/utilities";
 // ============================================ //
-export default function The_Mission({id, myMission, mainMission, setInputBox_List }) {
+export default function The_Mission({ id, myMission, mainMission, setInputBox_List }) {
     let navigate = useNavigate();
     let [userItemsAtom, setUserItemsAtom] = useRecoilState(User_Items_Atom);
     let { setNodeRef, attributes, listeners, transform, transition } = useSortable({ id });
@@ -18,25 +18,33 @@ export default function The_Mission({id, myMission, mainMission, setInputBox_Lis
         transition: "transform 0.1s",
     }
 
-    function add_Money_And_Diamond() {
-        let arr = [];
+    function add_Money_And_Diamond(isComplete) {
+        let arr = [...userItemsAtom];
+        let money = { ...arr.find(ele => ele.itemName == "money") };
+        let diamond = { ...arr.find(ele => ele.itemName == "diamond") };
 
-        for (let i = 0; i < userItemsAtom.length; i++) {
-            let objCopy = { ...userItemsAtom[i] };
 
-            if (objCopy.itemName == "money") {
-                objCopy.itemValue += 1;
-            }
-
-            if (objCopy.itemName == "diamond") {
-                objCopy.itemValue += 0.03;
-            }
-
-            arr.push(objCopy);
+        if (isComplete == true) {
+            money.itemValue += 1;
+            diamond.itemValue += 0.03;
+        } else {
+            money.itemValue -= 1;
+            diamond.itemValue -= 0.03;
         }
 
+        if (money.itemValue < 0) {
+            money.itemValue = 0;
+        }
 
-        setUserItemsAtom(arr);
+        if (diamond.itemValue < 0) {
+            diamond.itemValue = 0;
+        }
+
+        let result = arr.filter(ele => ele.itemName != "money" && ele.itemName != "diamond")
+        result.push(money);
+        result.push(diamond);
+
+        setUserItemsAtom(result);
     }
 
     function complete_Mission() {
@@ -44,7 +52,17 @@ export default function The_Mission({id, myMission, mainMission, setInputBox_Lis
         let mainMissionCopy = { ...mainMission };
         let mission_ListCopy = [...mainMission.mission_List];
 
-        myMissionCopy.isComplete = true;
+        if (myMissionCopy.isComplete == false) {
+            myMissionCopy.isComplete = true;
+            mainMissionCopy.missionsComplete += 1;
+            add_Money_And_Diamond(true);
+        } else {
+            myMissionCopy.isComplete = false;
+            mainMissionCopy.missionsComplete -= 1;
+            add_Money_And_Diamond(false);
+        }
+
+
 
         let result = mission_ListCopy.map(function (ele) {
             if (ele.id == myMissionCopy.id) {
@@ -55,10 +73,10 @@ export default function The_Mission({id, myMission, mainMission, setInputBox_Lis
         });
 
         mainMissionCopy.mission_List = result;
-        mainMissionCopy.missionsComplete += 1;
 
 
-        add_Money_And_Diamond();
+
+
         editingMission(mainMissionCopy);
         navigate(location.pathname);
     }
@@ -102,7 +120,7 @@ export default function The_Mission({id, myMission, mainMission, setInputBox_Lis
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
     >
-        <StyleMission 
+        <StyleMission
             style={{
                 backgroundColor: myMission.isComplete == false ? "#edede9" : "#2c6e49",
                 color: myMission.isComplete == false ? "black" : "white",
@@ -120,7 +138,7 @@ export default function The_Mission({id, myMission, mainMission, setInputBox_Lis
                 {
                     myMission.isComplete == false ?
                         <i onClick={complete_Mission} onPointerDown={(e) => e.stopPropagation()} className="fa-regular fa-circle fs-5 cursor-pointer mx-1"></i>
-                        : <i className="fa-solid fa-circle fs-5 cursor-pointer mx-1"></i>
+                        : <i onClick={complete_Mission} className="fa-solid fa-circle fs-5 cursor-pointer mx-1"></i>
                 }
             </div>
         </StyleMission>

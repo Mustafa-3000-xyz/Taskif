@@ -71,7 +71,7 @@ export default function Home_Page() {
             </div>
         </div>
 
-        <div style={{backgroundColor: "#f7f7f7"}} className="p-2 d-flex align-items-center justify-content-between">
+        <div style={{backgroundColor: "#f7f7f7"}} className="p-1 d-flex align-items-center justify-content-between">
             <div className="d-flex align-items-center gap-2 mt-1">
                 <a target="_blank" href="https://t.me/FoxJs705">
                     <i className="fa-brands fa-telegram text-black fs-3"></i>
