@@ -19,9 +19,7 @@ export default function Home_Page() {
         .find(ele => ele.itemName == "money").itemValue;
 
     let diamondUser = userItemsAtom
-        .find(ele => ele.itemName == "diamond").itemValue;
-
-
+        .find(ele => ele.itemName == "diamond").itemValue.toFixed(2);
 
     function handle_Explain() {
         setIsExplain(true);
