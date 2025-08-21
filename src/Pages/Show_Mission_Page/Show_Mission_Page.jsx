@@ -115,7 +115,7 @@ export default function Show_Mission_Page() {
                                     : ""
                             }
 
-                            <div className=" px-2 mt-2">
+                            <div className=" px-2 mt-2 d-flex flex-column gap-2">
                                 {
                                     dragAndDrop != undefined && dragAndDrop.isActive == true ?
                                         <DndContext modifiers={[restrictToVerticalAxis]} onDragEnd={handleDrop}>

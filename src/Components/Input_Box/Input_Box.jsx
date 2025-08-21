@@ -33,7 +33,7 @@ export default function Input_Box({ type, obj, arr, setIsHiddenInpBox, setInputB
                 mission_ListCopy.push(objMission);
                 objCopy.mission_List = mission_ListCopy;
 
-                if (textInp != "") {
+                if (textInp.trim() != "") {
                     editingMission(objCopy);
                     navigate(location.pathname);
                     setTextInp("");

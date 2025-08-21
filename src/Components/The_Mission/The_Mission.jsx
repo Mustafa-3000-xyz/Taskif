@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion'
-import styled from 'styled-components'
 import { editingMission } from '../../db/db_To_Do_List';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
@@ -13,9 +11,13 @@ export default function The_Mission({ id, myMission, mainMission, setInputBox_Li
     let [userItemsAtom, setUserItemsAtom] = useRecoilState(User_Items_Atom);
     let { setNodeRef, attributes, listeners, transform, transition } = useSortable({ id });
 
+    let dragAndDrop = userItemsAtom.find(ele => ele.itemName == "tools")
+        .itemValue.find(ele => ele.toolName == "Drag And Drop");
+
+
     let myStyle = {
         transform: CSS.Transform.toString(transform),
-        transition: "transform 0.1s",
+        transition
     }
 
     function add_Money_And_Diamond(isComplete) {
@@ -114,22 +116,20 @@ export default function The_Mission({ id, myMission, mainMission, setInputBox_Li
 
     }
 
-
-    return <motion.div
+    return <div
+        ref={setNodeRef}
+        style={myStyle}
         initial={{ opacity: 0, scale: 0.5 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
+        className='d-flex p-2 align-items-center gap-2'
     >
-        <StyleMission
+        <div
             style={{
                 backgroundColor: myMission.isComplete == false ? "#edede9" : "#2c6e49",
                 color: myMission.isComplete == false ? "black" : "white",
-                ...myStyle,
             }}
-            ref={setNodeRef}
-            {...attributes}
-            {...listeners}
-            className='cursor-cell transition-3s itemDragAndDrop'
+            className='w-100 d-flex flex-column justify-content-center align-items-center p-2 rounded-1 transition-3s'
         >
             <span className=' fs-3 fw-medium'>{myMission.title}</span>
 
@@ -141,17 +141,14 @@ export default function The_Mission({ id, myMission, mainMission, setInputBox_Li
                         : <i onClick={complete_Mission} className="fa-solid fa-circle fs-5 cursor-pointer mx-1"></i>
                 }
             </div>
-        </StyleMission>
+        </div>
 
-    </motion.div>
+        <div>
+            {
+                dragAndDrop != undefined && dragAndDrop.isActive == true ?
+                    <i {...attributes} {...listeners} className="fa-solid fa-bars fs-4 cursor-cell itemDragAndDrop"></i>
+                    : ""
+            }
+        </div>
+    </div>
 }
-
-
-let StyleMission = styled.div`
-    text-align: center;
-    background-color: #edede9;
-    margin-bottom: 10px;
-    padding: 15px;
-    border-radius: 5px;
-    transition: all.3s;
-`

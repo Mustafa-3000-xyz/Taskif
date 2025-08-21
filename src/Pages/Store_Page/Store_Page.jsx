@@ -21,7 +21,7 @@ export default function Store_Page() {
 
         <div className=' mt-4 d-flex justify-content-center gap-3 mb-3 flex-wrap'>
             <The_Items title={"Dark mood"} currency={"diamond"} price={"2"} type={"theme"} />
-            <The_Items title={"Drag And Drop"} currency={"money"} price={"60"} type={"tool"} />
+            <The_Items title={"Drag And Drop"} currency={"money"} price={"20"} type={"tool"} />
         </div>
 
 
