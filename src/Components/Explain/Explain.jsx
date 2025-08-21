@@ -5,7 +5,7 @@ export default function Explain({ setIsExplain }) {
         setIsExplain(false);
     }
 
-    return <div className="position-fixed top-0 start-0 w-100 h-100 z-3 d-flex justify-content-center align-items-center" style={{ backgroundColor: "#0000005e" }}>
+    return <div className="position-fixed p-3 top-0 start-0 w-100 h-100 z-3 d-flex justify-content-center align-items-center" style={{ backgroundColor: "#0000005e" }}>
         <motion.div
             initial={{
                 scale: 0.3,
