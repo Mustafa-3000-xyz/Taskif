@@ -136,7 +136,7 @@ export default function App() {
 
 
     $(document).ready(function () {
-      $(loadingRef.current).fadeOut(2000 , function(){
+      $(loadingRef.current).fadeOut(5000 , function(){
         setIsLoading(false);
       })
     })
