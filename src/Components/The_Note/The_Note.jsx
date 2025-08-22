@@ -50,32 +50,30 @@ export default function The_Note({ note, id, setInputBox_List }) {
         })
     }
 
-    return <motion.div
-        initial={{ opacity: 0, scale: 0.5 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3 }}
-    >
-
-        <StyledWrapper style={myStyle} ref={setNodeRef} {...attributes} {...listeners} className='itemDragAndDrop'>
-            <div className="book position-relative">
-                <div className=' position-absolute d-flex align-items-center gap-3 top-0 end-0 m-2 me-3'>
-                    {
-                        dragAndDrop != undefined && dragAndDrop.isActive == true ?
-                            <i className="fa-solid fa-ellipsis cursor-cell fs-4"></i>
-                            : ""
-                    }
-                    <i onPointerDown={e => e.stopPropagation()} onClick={delete_Note} className="fa-solid fa-trash-can text-danger fs-4 cursor-pointer"></i>
-                </div>
-
-                <textarea onPointerDown={e => e.stopPropagation()} defaultValue={note.content} onChange={take_Text} placeholder='Write your note'></textarea>
-
-                <div className="cover ">
-                    <span className=' text-white transition-5s fw-medium'>{note.title}</span>
-                </div>
+    return <StyledWrapper style={myStyle} ref={setNodeRef}>
+        <div className="book position-relative">
+            <div className='position-absolute d-flex align-items-center gap-3 top-0 end-0 m-2 me-3'>
+                {
+                    dragAndDrop != undefined && dragAndDrop.isActive == true ?
+                        <i {...attributes} {...listeners}  className="fa-solid fa-bars cursor-cell fs-5 itemDragAndDrop"></i>
+                        : ""
+                }
+                <i onPointerDown={e => e.stopPropagation()} onClick={delete_Note} className="fa-solid fa-trash-can text-danger fs-4 cursor-pointer"></i>
             </div>
-        </StyledWrapper>
-    </motion.div>
+
+            <textarea onPointerDown={e => e.stopPropagation()} defaultValue={note.content} onChange={take_Text} placeholder='Write your note'></textarea>
+
+            <div className="cover ">
+                <span className=' text-white transition-5s fw-medium'>{note.title}</span>
+            </div>
+        </div>
+    </StyledWrapper>
+
 }
+// initial={{ opacity: 0, scale: 0.5 }}
+//     animate={{ opacity: 1, scale: 1 }}
+//     transition={{ duration: 0.3 }}
+
 
 const StyledWrapper = styled.div`
   .book {
