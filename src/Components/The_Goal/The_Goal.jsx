@@ -78,7 +78,7 @@ export default function The_Goal({ goal, id }) {
       </div>
         
       <div className="fw-medium">
-        <button onClick={show_Goal} className=" btn btn-secondary mb-2">Show The Goal</button>
+        <button onClick={show_Goal} className=" btn btn-secondary mb-2">The Goal</button>
       </div>
 
       <div ref={goalContentRef} className="content">
