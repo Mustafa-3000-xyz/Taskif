@@ -17,7 +17,7 @@ export default function Bar_Info({ setIsHiddenMenu }) {
 
     return <Styled style={{ backgroundColor: "#f7f7f7" }} className="d-flex px-2 justify-content-between align-items-center py-1">
         <div className=" d-flex gap-2 align-items-center">
-            <i id="menuBar" onClick={show_Menu} className="fa-solid fa-bars fs-4 cursor-pointer text-black"></i>
+            <i id="menuBar" onClick={show_Menu} className="fa-solid fa-bars-staggered fs-4 cursor-pointer text-black"></i>
 
             <div className=" d-flex align-items-center">
                 <h1 className="m-0 text-black">{resultTakeNamePagesAtom}</h1>
