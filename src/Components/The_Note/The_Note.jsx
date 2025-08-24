@@ -64,16 +64,12 @@ export default function The_Note({ note, id, setInputBox_List }) {
             <textarea onPointerDown={e => e.stopPropagation()} defaultValue={note.content} onChange={take_Text} placeholder='Write your note'></textarea>
 
             <div className="cover ">
-                <span className=' text-white transition-5s fw-medium'>{note.title}</span>
+                <span className=' text-white transition-5s fw-medium text-center'>{note.title}</span>
             </div>
         </div>
     </StyledWrapper>
 
 }
-// initial={{ opacity: 0, scale: 0.5 }}
-//     animate={{ opacity: 1, scale: 1 }}
-//     transition={{ duration: 0.3 }}
-
 
 const StyledWrapper = styled.div`
   .book {

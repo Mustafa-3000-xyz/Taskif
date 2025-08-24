@@ -131,7 +131,7 @@ export default function The_Mission({ id, myMission, mainMission, setInputBox_Li
             }}
             className='w-100 d-flex flex-column justify-content-center align-items-center p-2 rounded-1 transition-3s'
         >
-            <span className=' fs-3 fw-medium'>{myMission.title}</span>
+            <span className=' fs-3 fw-medium text-center'>{myMission.title}</span>
 
             <div className='mt-2'>
                 <i onPointerDown={(e) => e.stopPropagation()} onClick={delete_Mission} className="fa-solid fa-trash fs-5 cursor-pointer text-danger mx-1"></i>
