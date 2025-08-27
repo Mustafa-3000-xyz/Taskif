@@ -78,7 +78,7 @@ export default function Show_Mission_Page() {
             let result = toDoListAtom.find(ele => ele.link == id);
 
             if (result == undefined) return;
-            
+
             setMainMission(result);
             setTakeNamePagesAtom(result.date);
         }
@@ -117,19 +117,13 @@ export default function Show_Mission_Page() {
 
                             <div className=" px-2 mt-2 d-flex flex-column gap-2">
                                 {
-                                    dragAndDrop != undefined && dragAndDrop.isActive == true ?
-                                        <DndContext modifiers={[restrictToVerticalAxis]} onDragEnd={handleDrop}>
-                                            <SortableContext items={mainMission.mission_List}>
-                                                {
-                                                    mainMission.mission_List.map((ele) => <The_Mission id={ele.id} mainMission={mainMission} myMission={ele} setInputBox_List={setInputBox_List} key={ele.id} />)
-                                                }
-                                            </SortableContext>
-                                        </DndContext>
-                                        : <SortableContext items={mainMission.mission_List}>
+                                    <DndContext modifiers={[restrictToVerticalAxis]} onDragEnd={handleDrop}>
+                                        <SortableContext items={mainMission.mission_List}>
                                             {
                                                 mainMission.mission_List.map((ele) => <The_Mission id={ele.id} mainMission={mainMission} myMission={ele} setInputBox_List={setInputBox_List} key={ele.id} />)
                                             }
                                         </SortableContext>
+                                    </DndContext>
                                 }
                             </div>
 

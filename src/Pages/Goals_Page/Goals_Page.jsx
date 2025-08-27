@@ -71,19 +71,13 @@ export default function Goals_Page() {
 
                     <div className="d-flex gap-4 flex-wrap justify-content-center">
                         {
-                            userItemsAtom != undefined && userItemsAtom.isActive == true ?
-                                <DndContext onDragEnd={handleDrop}>
-                                    <SortableContext items={goalsListAtom}>
-                                        {
-                                            goalsListAtom.map(ele => <The_Goal id={ele.id} goal={ele} key={ele.id} />)
-                                        }
-                                    </SortableContext>
-                                </DndContext>
-                                : <SortableContext items={goalsListAtom}>
+                            <DndContext onDragEnd={handleDrop}>
+                                <SortableContext items={goalsListAtom}>
                                     {
                                         goalsListAtom.map(ele => <The_Goal id={ele.id} goal={ele} key={ele.id} />)
                                     }
                                 </SortableContext>
+                            </DndContext>
                         }
 
                         <Btn_Add_In_Store type={"goalsListAtom"} arr={goalsListAtom} method={addGoal} title={"+"} btnWidth={"150px"} btnHeight={"150px"} />

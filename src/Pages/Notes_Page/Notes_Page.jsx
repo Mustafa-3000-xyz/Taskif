@@ -73,19 +73,13 @@ export default function Notes_Page() {
 
                     <div className=" d-flex flex-wrap align-items-center justify-content-center gap-3 my-4">
                         {
-                            dragAndDrop != undefined && dragAndDrop.isActive == true ?
-                                <DndContext onDragEnd={handleDrop}>
-                                    <SortableContext items={notesListAtom}>
-                                        {
-                                            notesListAtom.map(ele => <The_Note note={ele} id={ele.id} setInputBox_List={setInputBox_List} key={ele.id} />)
-                                        }
-                                    </SortableContext>
-                                </DndContext>
-                                : <SortableContext items={notesListAtom}>
+                            <DndContext onDragEnd={handleDrop}>
+                                <SortableContext items={notesListAtom}>
                                     {
                                         notesListAtom.map(ele => <The_Note note={ele} id={ele.id} setInputBox_List={setInputBox_List} key={ele.id} />)
                                     }
                                 </SortableContext>
+                            </DndContext>
                         }
                     </div>
 
